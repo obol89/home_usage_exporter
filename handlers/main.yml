@@ -1,0 +1,7 @@
+---
+
+- name: Restart home_usage_exporter
+  ansible.builtin.systemd:
+    name: home_usage_exporter
+    daemon_reload: true
+    state: restarted

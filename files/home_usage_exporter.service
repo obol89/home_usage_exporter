@@ -1,0 +1,13 @@
+[Unit]
+Description=Home Usage Metrics Prometheus Exporter
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python /usr/local/bin/home_usage_exporter.py
+WorkingDirectory=/usr/local/bin
+Restart=always
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+---
+
+- name: Copy home_usage_exporter.py
+  ansible.builtin.copy:
+    src: files/home_usage_exporter.py
+    dest: /usr/local/bin/home_usage_exporter.py
+    owner: root
+    group: root
+    mode: "0755"
+  notify: Restart home_usage_exporter
+  tags:
+    - home_usage_exporter
+    - build
+
+- name: Copy home_usage_exporter.sh
+  ansible.builtin.copy:
+    src: files/home_usage_exporter.sh
+    dest: /usr/local/bin/home_usage_exporter.sh
+    owner: root
+    group: root
+    mode: "0755"
+  tags:
+    - home_usage_exporter
+    - build
+
+- name: Add crontab entry for home_usage_exporter.sh
+  ansible.builtin.cron:
+    name: "home_usage_exporter"
+    minute: "*/20"
+    job: "/usr/local/bin/home_usage_exporter.sh"
+    user: root
+    cron_file: home_usage_exporter
+    state: present
+  tags:
+    - home_usage_exporter
+    - build
+
+- name: Copy home_usage_exporter.service
+  ansible.builtin.copy:
+    src: files/home_usage_exporter.service
+    dest: /etc/systemd/system/home_usage_exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart home_usage_exporter
+  tags:
+    - home_usage_exporter
+    - build
+
+- name: Enable and start home_usage_exporter.service
+  ansible.builtin.systemd:
+    name: home_usage_exporter
+    enabled: true
+    state: started
+  tags:
+    - home_usage_exporter
+    - build
